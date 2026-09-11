@@ -171,15 +171,18 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 }}
               >
                 <div style={{ 
-                  width: 20, 
-                  height: 20, 
+                  width: 22, 
+                  height: 22, 
                   borderRadius: '50%', 
                   background: isActive ? '#0F172A' : isCompleted ? '#059669' : '#CBD5E1', 
                   color: '#FFFFFF', 
                   display: 'flex', 
                   alignItems: 'center', 
-                  justify: 'center', 
-                  fontSize: '0.7rem' 
+                  justifyContent: 'center', 
+                  fontSize: '0.75rem',
+                  fontWeight: '700',
+                  lineHeight: 1,
+                  flexShrink: 0
                 }}>
                   {isCompleted ? '✓' : stepNum}
                 </div>

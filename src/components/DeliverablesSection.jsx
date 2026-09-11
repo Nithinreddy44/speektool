@@ -26,7 +26,7 @@ export default function DeliverablesSection({ onOpenApplication }) {
                   <CheckCircle2 size={20} />
                 </div>
                 <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Deliverable 0{idx + 1}
+                  Deliverable {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
 
