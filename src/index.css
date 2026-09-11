@@ -509,6 +509,14 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.12);
 }
 
+.desktop-text {
+  display: inline;
+}
+
+.mobile-text {
+  display: none;
+}
+
 /* RESPONSIVE BREAKPOINTS */
 
 /* Medium Desktop & Tablet (max-width: 1100px) */
@@ -524,6 +532,14 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 
 /* Mobile Devices (max-width: 860px) */
 @media (max-width: 860px) {
+  .desktop-text {
+    display: none;
+  }
+
+  .mobile-text {
+    display: inline;
+  }
+
   .nav-links {
     display: none;
   }
@@ -532,21 +548,35 @@ h1, h2, h3, h4, h5, h6, .font-serif {
     display: flex;
   }
 
+  .btn-sm, .nav-cta-btn {
+    width: auto !important;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.825rem !important;
+  }
+
+  section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.25rem !important;
+  }
+
   .section-header h2 {
-    font-size: 1.7rem;
+    font-size: 1.5rem !important;
   }
 
   .section-header p {
-    font-size: 1rem;
+    font-size: 0.95rem !important;
   }
 
-  .btn {
-    width: 100%;
-    padding: 0.9rem 1.5rem;
-  }
-
-  .btn-sm {
-    width: auto;
+  .card {
+    padding: 1.35rem 1.15rem !important;
   }
 
   .modal-overlay {
@@ -563,5 +593,20 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   .admin-table th, .admin-table td {
     padding: 0.75rem 0.5rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 2.75rem 0 !important;
+  }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .card {
+    padding: 1.15rem 1rem !important;
   }
 }

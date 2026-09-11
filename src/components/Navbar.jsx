@@ -46,8 +46,10 @@ export default function Navbar({ onOpenApplication, onNavigate, activeTab }) {
 
           {/* Desktop CTA & Mobile Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-            <button onClick={onOpenApplication} className="btn btn-primary btn-sm" style={{ whiteSpace: 'nowrap' }}>
-              Apply for the Programme <ArrowRight size={15} />
+            <button onClick={onOpenApplication} className="btn btn-primary btn-sm nav-cta-btn" style={{ whiteSpace: 'nowrap' }}>
+              <span className="desktop-text">Apply for the Programme</span>
+              <span className="mobile-text">Apply</span>
+              <ArrowRight size={15} />
             </button>
 
             <button 
