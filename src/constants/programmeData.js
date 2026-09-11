@@ -1,79 +1,72 @@
 export const PROGRAMME_DETAILS = {
   name: "SpeakSkool 1-on-1 English Communication Programme",
   duration: "8 Weeks (2 Months)",
-  sessionCadence: "2 Mandatory Sessions per week (Saturday & Sunday)",
-  optionalSession: "1 Optional Additional Session on Mondays (based on requirement & availability)",
+  sessionCadence: "2 Live Sessions every week — Saturday and Sunday. Monday sessions may be added optionally based on availability and requirement.",
+  sessionCount: "16+ Live 1-on-1 Sessions",
   format: "Strictly 1-on-1 (No Group Classes)",
-  standardPrice: 8000,
+  usualTotalPrice: 16000,
+  currentTotalPrice: 10000,
+  monthlyPrice: 5000,
+  usualMonthlyPrice: 8000,
   currency: "₹",
-  minAllowedPrice: 5000,
-  targetAudience: "Indian Students & Young Working Professionals",
+  targetAudience: "Indian Students & Working Professionals",
 };
 
-// 8 Parameters Placeholder Structure (Editable for exact parameters)
 export const COMMUNICATION_PARAMETERS = [
   {
     id: "param-1",
     paramNumber: 1,
-    name: "Parameter 1: Spontaneous Fluency & Speech Rate",
-    description: "Evaluates your ability to articulate thoughts smoothly without long pauses, stammering, or rushing speech.",
-    placeholderTip: "[Coach Note: Replace with Parameter 1 title & diagnostic criteria]",
+    name: "Spontaneous Fluency",
+    description: "How smoothly you speak without long pauses or getting stuck.",
     color: "#2563EB"
   },
   {
     id: "param-2",
     paramNumber: 2,
-    name: "Parameter 2: Real-Time Grammatical Precision",
-    description: "Evaluates tense consistency, sentence formation, and subject-verb accuracy during live speaking.",
-    placeholderTip: "[Coach Note: Replace with Parameter 2 title & diagnostic criteria]",
+    name: "Grammar While Speaking",
+    description: "How accurately you form sentences while speaking.",
     color: "#059669"
   },
   {
     id: "param-3",
     paramNumber: 3,
-    name: "Parameter 3: Pronunciation & Phonetic Clarity",
-    description: "Evaluates sound clarity, syllable stress, and reduction of mother-tongue influence (MTI).",
-    placeholderTip: "[Coach Note: Replace with Parameter 3 title & diagnostic criteria]",
+    name: "Pronunciation & Clarity",
+    description: "How clearly you pronounce words and sounds.",
     color: "#7C3AED"
   },
   {
     id: "param-4",
     paramNumber: 4,
-    name: "Parameter 4: Active Workplace Vocabulary",
-    description: "Evaluates active use of precise professional terms and elimination of repetitive filler words (um, like, actually).",
-    placeholderTip: "[Coach Note: Replace with Parameter 4 title & diagnostic criteria]",
+    name: "Workplace Vocabulary",
+    description: "How effectively you use useful professional words.",
     color: "#D97706"
   },
   {
     id: "param-5",
     paramNumber: 5,
-    name: "Parameter 5: Thought Structuring & Frameworks",
-    description: "Evaluates how quickly you organize spontaneous thoughts using structured frameworks (PREP, STAR) when put on the spot.",
-    placeholderTip: "[Coach Note: Replace with Parameter 5 title & diagnostic criteria]",
+    name: "Thought Organisation",
+    description: "How clearly you organise your thoughts while speaking.",
     color: "#DC2626"
   },
   {
     id: "param-6",
     paramNumber: 6,
-    name: "Parameter 6: Workplace & Interview Confidence",
-    description: "Evaluates vocal presence, poise, and managing anxiety during high-stakes interviews and client meetings.",
-    placeholderTip: "[Coach Note: Replace with Parameter 6 title & diagnostic criteria]",
+    name: "Speaking Confidence",
+    description: "How confidently you speak in interviews, meetings and conversations.",
     color: "#0891B2"
   },
   {
     id: "param-7",
     paramNumber: 7,
-    name: "Parameter 7: Professional Written Articulation",
-    description: "Evaluates written communication clarity in workplace emails, Slack updates, and status reports.",
-    placeholderTip: "[Coach Note: Replace with Parameter 7 title & diagnostic criteria]",
+    name: "Professional Writing",
+    description: "How clearly you communicate through emails and work messages.",
     color: "#4F46E5"
   },
   {
     id: "param-8",
     paramNumber: 8,
-    name: "Parameter 8: Active Listening & Accent Comprehension",
-    description: "Evaluates listening retention, understanding varied accents, and responding accurately in conversation.",
-    placeholderTip: "[Coach Note: Replace with Parameter 8 title & diagnostic criteria]",
+    name: "Listening & Understanding",
+    description: "How well you understand different speakers and respond appropriately.",
     color: "#9333EA"
   }
 ];
@@ -81,149 +74,166 @@ export const COMMUNICATION_PARAMETERS = [
 export const COMMON_PROBLEMS = [
   {
     id: "hesitation",
-    title: "Pausing & Hesitating Mid-Sentence",
-    description: "You know what you want to say, but you hesitate or pause repeatedly while searching for the right English words."
+    code: "01",
+    title: "I Hesitate While Speaking",
+    description: "I know what I want to say, but I get stuck or pause too much."
   },
   {
     id: "translating",
-    title: "Translating Mentally Before Speaking",
-    description: "You formulate your thoughts in your native language first and then try to translate them into English in real-time."
+    code: "02",
+    title: "I Translate Before I Speak",
+    description: "I think in my native language first and then convert it into English."
   },
   {
     id: "sentence_formation",
-    title: "Difficulty Forming Sentences Quickly",
-    description: "When put on the spot in meetings or interviews, structuring clear, grammatical sentences feels stressful and slow."
+    code: "03",
+    title: "I Struggle to Form Sentences",
+    description: "I know the words, but forming a sentence quickly is difficult."
   },
   {
     id: "vocabulary_limit",
-    title: "Limited Active Vocabulary in Conversations",
-    description: "You understand complex English words when reading, but keep defaulting to basic, repetitive words when speaking."
+    code: "04",
+    title: "I Use the Same Basic Words",
+    description: "I understand advanced English, but I don't use those words while speaking."
   },
   {
     id: "confidence_gap",
-    title: "Lack of Confidence Under Pressure",
-    description: "Anxiety spikes during unscripted Q&A rounds, team standups, panel interviews, or presentations with senior managers."
+    code: "05",
+    title: "I Lose Confidence Under Pressure",
+    description: "I struggle more during interviews, meetings or when speaking to seniors."
   },
   {
     id: "workplace_impact",
-    title: "Difficulty Communicating Professionally",
-    description: "Struggling to sound authoritative, precise, and professional in workplace emails, client calls, and career discussions."
+    code: "06",
+    title: "I Don't Sound Professional",
+    description: "I want to communicate more clearly and confidently at work."
   }
 ];
 
 export const DELIVERABLES = [
   {
-    title: "Initial Communication Assessment",
-    description: "Comprehensive diagnostic session evaluating your baseline speech ability across all 8 parameters before coaching begins."
+    title: "Initial 8-Parameter Communication Assessment",
+    description: "Complete baseline evaluation of your speech across all 8 parameters before coaching begins."
   },
   {
     title: "Personalised Assessment Report",
-    description: "Detailed written report uncovering your exact current level, key strengths, primary speech bottlenecks, and areas for growth."
+    description: "Clear written breakdown detailing your baseline scores, key strengths, and growth areas."
   },
   {
-    title: "1-on-1 Personal Coaching",
-    description: "Dedicated live coaching sessions (Saturday + Sunday mandatory, Monday optional) with 100% individual focus and zero group distraction."
+    title: "1-on-1 Coaching",
+    description: "Dedicated live 1-on-1 sessions with 100% individual focus and zero group distractions."
   },
   {
     title: "Weekly Personalised Workbook",
-    description: "Custom-crafted weekly assignment workbooks built dynamically based on your actual performance in the previous week."
+    description: "Custom weekly practice workbooks built directly from your actual progress in sessions."
   },
   {
     title: "Weekly Progress-Based Learning",
-    description: "Continuous speech adaptation and feedback that evolves with your real-time improvement week after week."
+    description: "Continuous speech adaptation and feedback that evolves with your real-time improvement."
   },
   {
-    title: "Structured 8-Week Programme",
-    description: "A clear 2-month roadmap designed to take you from speech hesitation to articulate, high-confidence professional communication."
+    title: "Complete 8-Week Programme",
+    description: "A structured 2-month roadmap designed for lasting, practical speech confidence."
   }
 ];
 
 export const TARGET_AUDIENCE = [
   {
     title: "Students & Graduates",
-    description: "College students and recent graduates preparing for campus placement drives, group discussions, and entry-level interviews."
+    description: "College students preparing for placements, campus interviews, and career entry."
   },
   {
     title: "Active Job Seekers",
-    description: "Professionals preparing for high-stakes interviews, HR rounds, technical screenings, and salary negotiations."
+    description: "Professionals preparing for HR rounds, technical interviews, and salary discussions."
   },
   {
     title: "Young Working Professionals",
-    description: "Software engineers, analysts, marketers, and consultants who need to lead client calls, standups, and manager updates."
+    description: "Software engineers, analysts, and marketers looking to speak up clearly in workplace meetings."
   },
   {
     title: "People Who Understand But Struggle to Speak",
-    description: "Learners who read and listen to English easily, but freeze or translate mentally when speaking spontaneously."
+    description: "Learners who read and understand English easily, but hesitate when speaking."
   },
   {
     title: "Professionals Seeking Career Growth",
-    description: "Ambitious individuals seeking promotions, leadership roles, and international client opportunities that require strong communication."
+    description: "Ambitious individuals aiming for promotions and leadership communication skills."
   }
 ];
 
 export const HOW_IT_WORKS_STEPS = [
   {
     step: "01",
-    title: "Step 1 — Apply",
-    description: "Complete the short application form detailing your career background, primary goal, self-diagnostic rating, and availability."
+    title: "STEP 1 — APPLY",
+    description: "Fill out the short application with your goals, challenges and availability."
   },
   {
     step: "02",
-    title: "Step 2 — Application Review",
-    description: "Your application is reviewed against our cohort criteria to ensure mutual alignment, goals, and schedule feasibility."
+    title: "STEP 2 — APPLICATION REVIEW",
+    description: "I review your application to understand your goals, availability and fit."
   },
   {
     step: "03",
-    title: "Step 3 — Consultation",
-    description: "Qualified applicants join a 1-on-1 discovery consultation to discuss your specific goals, expectations, and programme logistics."
+    title: "STEP 3 — CONSULTATION",
+    description: "Qualified applicants have a 1-on-1 call to discuss their goals and the programme."
   },
   {
     step: "04",
-    title: "Step 4 — Assessment & Onboarding",
-    description: "Complete your initial 8-parameter diagnostic evaluation and receive your baseline Personalised Communication Assessment Report."
+    title: "STEP 4 — ASSESSMENT & ONBOARDING",
+    description: "Complete your initial 8-parameter communication assessment and receive your baseline report."
   },
   {
     step: "05",
-    title: "Step 5 — Begin the 8-Week Programme",
-    description: "Start your live 1-on-1 weekend sessions and receive your dynamic, weekly progress-adapted workbooks."
+    title: "STEP 5 — START YOUR 8-WEEK PROGRAMME",
+    description: "Begin your 1-on-1 sessions and receive personalised weekly workbooks based on your progress."
   }
 ];
 
 export const FAQ_ITEMS = [
   {
     q: "What is the total duration of the programme?",
-    a: "The programme spans 8 weeks (2 full months). This duration is carefully structured to build lasting speech habits and measurable improvement."
+    a: "The programme spans 8 weeks (2 full months). This gives you enough time to build lasting speech habits and confidence."
   },
   {
     q: "How many sessions take place per week?",
-    a: "There are 2 mandatory 1-on-1 sessions every week (held on Saturdays and Sundays), plus 1 optional additional session on Mondays based on client requirement and availability."
+    a: "16+ LIVE 1-ON-1 SESSIONS in total. 2 live sessions every week — Saturday and Sunday. Monday sessions may be added optionally based on availability and requirement."
   },
   {
     q: "Are the sessions strictly one-on-one?",
-    a: "Yes. Every session is strictly one-on-one. There are zero group classes. 100% of the time is dedicated to analyzing and coaching your speech."
+    a: "Yes. Every session is strictly 1-on-1. There are zero group classes so 100% of the session time focuses on your progress."
   },
   {
-    q: "What days do sessions happen?",
-    a: "Saturday and Sunday are the standard session days. Mondays serve as an optional additional session day depending on your availability."
+    q: "What days do live sessions take place?",
+    a: "Saturday and Sunday are the main live session days. Monday sessions may be added optionally if needed."
   },
   {
-    q: "What is the Monday optional session?",
-    a: "Monday offers an extra 1-on-1 session for clients who need additional speech practice, work email audits, or interview preparation."
+    q: "What is the programme investment?",
+    a: "The complete 2-month 1-on-1 programme is currently available at ₹10,000 (usual price: ₹16,000). You pay ₹5,000 per month × 2 months (Usually ₹8,000/month)."
   },
   {
-    q: "How are the weekly workbooks personalised?",
-    a: "This isn't a fixed syllabus. Your workbook for each week is created dynamically according to your actual progress, mistakes, and speech data from the previous week."
+    q: "How does the monthly payment work?",
+    a: "You pay ₹5,000 each month for 2 months. The total current investment is ₹10,000 for the full 2-month programme."
+  },
+  {
+    q: "How are weekly workbooks personalised?",
+    a: "Your weekly workbook is created based on your actual progress and feedback from previous sessions, not a fixed static syllabus."
   },
   {
     q: "How does the initial assessment work?",
-    a: "Before coaching begins, we evaluate your communication ability across 8 parameters. You receive a Personalised Assessment Report explaining your current level, strengths, and bottlenecks."
+    a: "Before coaching starts, we assess your communication across 8 simple parameters to give you a clear baseline report."
   },
   {
-    q: "What is the investment for the programme?",
-    a: "The standard investment for the complete 2-month 1-on-1 programme is ₹8,000. Final programme eligibility and investment terms are discussed during the application review and consultation."
-  },
-  {
-    q: "What is the joining process?",
-    a: "The process is simple: Step 1 (Apply) → Step 2 (Application Review) → Step 3 (Consultation) → Step 4 (Assessment & Onboarding) → Step 5 (Begin the 8-Week Programme)."
+    q: "How do I apply?",
+    a: "Click 'Apply for the Programme' to fill out a short application. If qualified, we schedule a 1-on-1 call to align on goals."
   }
+];
+
+export const WEEKLY_ROADMAP_TEMPLATE = [
+  { week: 1, title: "Diagnostic Assessment & Baseline", focus: "Initial 8-parameter evaluation and custom goal setup." },
+  { week: 2, title: "Speech Hesitation & Rhythm", focus: "Reducing long pauses and building comfortable speaking speed." },
+  { week: 3, title: "Real-Time Grammar & Sentence Flow", focus: "Forming accurate sentences naturally while speaking." },
+  { week: 4, title: "Pronunciation & Vocal Clarity", focus: "Clear articulation, sound clarity, and active listening." },
+  { week: 5, title: "Workplace & Professional Vocabulary", focus: "Using practical professional words in conversations." },
+  { week: 6, title: "Thought Organisation under Pressure", focus: "Structuring thoughts clearly in meetings and Q&A rounds." },
+  { week: 7, title: "Interviews & Presentation Skills", focus: "Mock interviews and professional presentation practice." },
+  { week: 8, title: "Final Evaluation & Growth Blueprint", focus: "Re-assessing all 8 parameters and setting future growth goals." }
 ];

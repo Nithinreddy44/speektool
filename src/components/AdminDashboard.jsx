@@ -32,7 +32,7 @@ export default function AdminDashboard({ onNavigateToReport, onBackToHome, onLog
   const [showAssessmentModal, setShowAssessmentModal] = useState(false);
   const [assessmentData, setAssessmentData] = useState({
     overall_level: 'Intermediate (B1+)',
-    offered_price: 8000,
+    offered_price: 10000,
     strengths: 'Good listening retention, clear written emails',
     weaknesses: 'Hesitation under pressure, filler word usage',
     action_plan: 'Phase 1: Speech speed control & PREP framework practice.',
@@ -90,7 +90,7 @@ export default function AdminDashboard({ onNavigateToReport, onBackToHome, onLog
       client_name: app.full_name,
       application_id: app.id,
       overall_level: 'Intermediate (B1+)',
-      offered_price: (app.budget_expectation || '').includes('5,000') ? 5000 : (app.budget_expectation || '').includes('6,000') ? 6000 : (app.budget_expectation || '').includes('7,000') ? 7000 : 8000,
+      offered_price: (app.budget_expectation || '').includes('5,000') ? 5000 : (app.budget_expectation || '').includes('6,000') ? 6000 : (app.budget_expectation || '').includes('8,000') ? 8000 : 10000,
       strengths: 'High motivation, strong listening comprehension',
       weaknesses: 'Spontaneous thought structuring, filler words',
       action_plan: 'Phase 1: PREP framework & speech rate control. Phase 2: Mock interview simulations.',
@@ -644,14 +644,14 @@ export default function AdminDashboard({ onNavigateToReport, onBackToHome, onLog
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Offered Investment Price (₹5,000 – ₹8,000)</label>
+                    <label className="form-label">Offered Investment Price (₹5,000 – ₹10,000)</label>
                     <select
                       className="form-control"
                       value={assessmentData.offered_price}
                       onChange={e => setAssessmentData({ ...assessmentData, offered_price: Number(e.target.value) })}
                     >
-                      <option value={8000}>₹8,000 (Standard Investment)</option>
-                      <option value={7000}>₹7,000 (Scholarship Tier)</option>
+                      <option value={10000}>₹10,000 (Standard Investment)</option>
+                      <option value={8000}>₹8,000 (Scholarship Tier)</option>
                       <option value={6000}>₹6,000 (Flexible Tier)</option>
                       <option value={5000}>₹5,000 (Lowest Intended Price)</option>
                     </select>

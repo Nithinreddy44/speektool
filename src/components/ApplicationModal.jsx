@@ -64,7 +64,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
     timezone: 'Asia/Kolkata',
 
     // Step 5: Investment
-    budget_expectation: '₹8,000 — comfortable with the standard investment',
+    budget_expectation: '₹10,000 — comfortable with the standard investment (₹5,000/month × 2 months)',
 
     // Step 6: Final Details
     joining_timeline: 'Immediately',
@@ -498,10 +498,10 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '8px', border: '1px solid #CBD5E1' }}>
                 <p style={{ fontSize: '0.95rem', color: '#0F172A', fontWeight: '600', marginBottom: '0.5rem' }}>
-                  The standard investment for the 2-month programme is <strong>₹8,000</strong>.
+                  The current programme price for the 2-month 1-on-1 programme is <strong>₹10,000</strong> (<strong>₹5,000 per month × 2 months</strong>). Usual price: <s style={{ color: '#94A3B8' }}>₹16,000</s>.
                 </p>
                 <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0 }}>
-                  We evaluate applications holistically based on commitment and goal alignment. Select the option that best describes your budget.
+                  We evaluate applications based on commitment and goal alignment. Select the option that best describes your budget.
                 </p>
               </div>
 
@@ -512,9 +512,9 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   {[
-                    '₹8,000 — comfortable with the standard investment',
-                    '₹7,000–₹8,000',
-                    '₹6,000–₹7,000',
+                    '₹10,000 — comfortable with the standard investment (₹5,000/month × 2 months)',
+                    '₹8,000–₹10,000',
+                    '₹6,000–₹8,000',
                     '₹5,000–₹6,000',
                     'Below ₹5,000',
                     'I\'d like to understand the programme first'

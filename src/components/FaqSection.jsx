@@ -11,9 +11,11 @@ export default function FaqSection({ onOpenApplication }) {
         
         <div className="section-header">
           <span className="badge badge-navy">Clear Answers</span>
-          <h2>Frequently Asked Questions</h2>
-          <p>
-            Everything you need to know about the 1-on-1 programme structure, sessions, workbooks, and application process.
+          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.4rem)', fontWeight: '800', marginTop: '0.75rem', marginBottom: '1rem', color: '#0F172A' }}>
+            Frequently Asked Questions
+          </h2>
+          <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: '1.6', maxWidth: '760px', margin: '0 auto' }}>
+            Everything you need to know about the 1-on-1 programme, pricing, sessions, and application process.
           </p>
         </div>
 
@@ -29,15 +31,15 @@ export default function FaqSection({ onOpenApplication }) {
                 onClick={() => setOpenFaq(isOpen ? null : idx)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: '600', color: '#0F172A' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A' }}>
                     {faq.q}
                   </h3>
-                  <div style={{ color: '#64748B' }}>
+                  <div style={{ color: '#64748B', flexShrink: 0 }}>
                     {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                   </div>
                 </div>
                 {isOpen && (
-                  <p style={{ marginTop: '0.85rem', fontSize: '0.95rem', color: '#475569', lineHeight: '1.6', borderTop: '1px solid #F1F5F9', paddingTop: '0.85rem' }}>
+                  <p style={{ marginTop: '0.85rem', fontSize: '0.95rem', color: '#475569', lineHeight: '1.6', borderTop: '1px solid #F1F5F9', paddingTop: '0.85rem', margin: 0 }}>
                     {faq.a}
                   </p>
                 )}

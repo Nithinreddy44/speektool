@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, UserCheck, ShieldCheck } from 'lucide-react';
+import { ArrowRight, UserCheck } from 'lucide-react';
 
 export default function FinalCtaSection({ onOpenApplication }) {
   return (
@@ -12,12 +12,12 @@ export default function FinalCtaSection({ onOpenApplication }) {
           </span>
         </div>
 
-        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#FFFFFF', fontWeight: '700', marginBottom: '1.25rem', fontFamily: 'var(--font-serif)', lineHeight: '1.2' }}>
+        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#FFFFFF', fontWeight: '800', marginBottom: '1.25rem', lineHeight: '1.2' }}>
           Ready to work on your communication?
         </h2>
 
-        <p style={{ fontSize: '1.15rem', color: '#CBD5E1', lineHeight: '1.6', marginBottom: '2.5rem' }}>
-          Take the first step toward articulate, high-confidence professional communication. Complete your short application to begin the review and diagnostic assessment process.
+        <p style={{ fontSize: '1.15rem', color: '#CBD5E1', lineHeight: '1.6', marginBottom: '2.5rem', fontWeight: '400' }}>
+          Take the first step toward articulate, high-confidence professional communication. Fill out your short application to begin.
         </p>
 
         <div>

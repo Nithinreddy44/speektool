@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COMMON_PROBLEMS } from '../constants/programmeData';
 
 export default function ProblemSection({ onOpenApplication }) {
@@ -9,40 +9,32 @@ export default function ProblemSection({ onOpenApplication }) {
         
         <div className="section-header">
           <span className="badge badge-navy">The Common Challenge</span>
-          <h2>Do You Understand English, But Struggle to Speak Confidently?</h2>
-          <p>
-            You read English easily, listen to podcasts, and understand workplace discussions. Yet, when it's your turn to speak in meetings or interviews, friction gets in the way. This is far more common than you think.
+          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.4rem)', fontWeight: '800', marginTop: '0.75rem', marginBottom: '1rem', color: '#0F172A' }}>
+            YOU KNOW ENGLISH. BUT DO YOU FEEL CONFIDENT SPEAKING IT?
+          </h2>
+          <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: '1.6', maxWidth: '760px', margin: '0 auto' }}>
+            You may understand English when someone speaks to you. You may even read and write it well. But when it's your turn to speak, you hesitate, search for words, translate in your head, or lose confidence.
           </p>
         </div>
 
         {/* 6 Problem Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
-          {COMMON_PROBLEMS.map((prob, idx) => (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
+          {COMMON_PROBLEMS.map((prob) => (
             <div key={prob.id} className="card" style={{ padding: '1.75rem', borderLeft: '4px solid #1E293B', background: '#FBFBF9' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(30, 41, 59, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1E293B', fontWeight: '700', fontSize: '0.8rem' }}>
-                  0{idx + 1}
+                <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(30, 41, 59, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1E293B', fontWeight: '800', fontSize: '0.85rem' }}>
+                  {prob.code}
                 </div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A' }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#0F172A', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
                   {prob.title}
                 </h3>
               </div>
 
-              <p style={{ fontSize: '0.925rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
-                {prob.description}
+              <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
+                "{prob.description}"
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Empathy Callout Box */}
-        <div style={{ background: '#F8FAFC', padding: '2rem 2.5rem', borderRadius: '12px', border: '1px solid #CBD5E1', maxWidth: '840px', margin: '0 auto 3rem auto', textAlign: 'center' }}>
-          <h4 style={{ fontSize: '1.15rem', color: '#0F172A', fontWeight: '700', marginBottom: '0.5rem', fontFamily: 'var(--font-serif)' }}>
-            The Issue Isn't Intelligence—It's Real-Time Execution Practice
-          </h4>
-          <p style={{ fontSize: '0.975rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
-            Generic grammar classes and recorded apps treat English as a passive subject. Real-time spoken fluency requires targeted 1-on-1 practice, immediate feedback, and progressive exercises that bridge the gap between passive understanding and active expression.
-          </p>
         </div>
 
         {/* CTA */}

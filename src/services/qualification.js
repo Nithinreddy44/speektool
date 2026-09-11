@@ -69,8 +69,8 @@ export function calculateLeadPriority(data, weights = DEFAULT_PRIORITY_WEIGHTS) 
 
   // 5. Budget Alignment (15 pts max)
   const budget = data.budget_expectation || '';
-  if (budget.includes('8,000') || budget.includes('standard')) budgetScore = 15;
-  else if (budget.includes('7,000')) budgetScore = 12;
+  if (budget.includes('10,000') || budget.includes('standard')) budgetScore = 15;
+  else if (budget.includes('8,000')) budgetScore = 12;
   else if (budget.includes('6,000')) budgetScore = 9;
   else if (budget.includes('5,000')) budgetScore = 6;
   else budgetScore = 4; // Below 5k or explore

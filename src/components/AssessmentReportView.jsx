@@ -39,7 +39,7 @@ export default function AssessmentReportView({ reportId, onBack }) {
   }
 
   const parameterScores = report.parameter_scores || {};
-  const offeredPrice = report.offered_price || 8000;
+  const offeredPrice = report.offered_price || 10000;
 
   return (
     <div style={{ padding: '4rem 0', background: '#FBFBF9', minHeight: '100vh' }}>

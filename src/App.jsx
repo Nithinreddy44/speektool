@@ -91,7 +91,7 @@ export default function App() {
           {/* Section 7: Who It Is For */}
           <TargetAudienceSection onOpenApplication={handleOpenApplication} />
           
-          {/* Section 8: Investment (₹8,000 Standard Price) */}
+          {/* Section 8: Investment (₹10,000 Current Investment) */}
           <PricingSection onOpenApplication={handleOpenApplication} />
           
           {/* Section 9: How It Works (5-Step Process) */}

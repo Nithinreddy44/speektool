@@ -7,15 +7,17 @@ export default function ProgrammeSection({ onOpenApplication }) {
       <div className="container">
         
         <div className="section-header">
-          <span className="badge badge-navy">Programme Structure & Personalisation</span>
-          <h2>Designed Around Your Actual Progress, Not a Fixed Template</h2>
-          <p>
-            An intensive 8-week, progress-driven 1-on-1 coaching experience tailored specifically to your speech habits, daily schedule, and professional goals.
+          <span className="badge badge-navy">Programme Structure</span>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.4rem)', fontWeight: '800', marginTop: '0.75rem', marginBottom: '1rem', color: '#0F172A' }}>
+            Personalised Around Your Progress
+          </h2>
+          <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: '1.6', maxWidth: '760px', margin: '0 auto' }}>
+            An 8-week, one-on-one coaching experience tailored specifically to your speech habits and goals.
           </p>
         </div>
 
         {/* 4 Core Pillars Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
           
           <div className="card" style={{ padding: '1.75rem', background: '#FFFFFF' }}>
             <div style={{ padding: '0.6rem', background: 'rgba(30, 41, 59, 0.08)', borderRadius: '6px', width: 'fit-content', color: '#1E293B', marginBottom: '1rem' }}>
@@ -24,8 +26,8 @@ export default function ProgrammeSection({ onOpenApplication }) {
             <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
               8 Weeks Duration
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
-              2 full months of continuous focus—long enough to rewire speech anxiety into automatic, articulate communication habits.
+            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.55' }}>
+              2 full months of structured focus to build natural, comfortable speech habits.
             </p>
           </div>
 
@@ -34,10 +36,10 @@ export default function ProgrammeSection({ onOpenApplication }) {
               <ShieldCheck size={24} />
             </div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-              2 Mandatory 1-on-1 Sessions / Week
+              16+ Live 1-on-1 Sessions
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
-              Saturday and Sunday are standard session days. Every single minute is dedicated strictly to your individual speech.
+            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.55' }}>
+              2 live sessions every week — Saturday and Sunday. Strictly 1-on-1 with zero group classes.
             </p>
           </div>
 
@@ -46,10 +48,10 @@ export default function ProgrammeSection({ onOpenApplication }) {
               <Calendar size={24} />
             </div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-              Monday Optional Session
+              Optional Monday Sessions
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
-              An optional additional 1-on-1 session on Mondays depending on your availability and weekly practice requirements.
+            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.55' }}>
+              Monday sessions may be added optionally based on your availability and requirement.
             </p>
           </div>
 
@@ -58,10 +60,10 @@ export default function ProgrammeSection({ onOpenApplication }) {
               <RefreshCw size={24} />
             </div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0F172A', marginBottom: '0.5rem' }}>
-              Progress-Based Coaching
+              Progress-Based Workbooks
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
-              Your coach evaluates your live performance every weekend and updates your practice protocol for the coming week.
+            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.55' }}>
+              Your weekly practice workbook is created based on your actual progress from sessions.
             </p>
           </div>
 
@@ -72,26 +74,26 @@ export default function ProgrammeSection({ onOpenApplication }) {
           <div style={{ maxWidth: '820px', margin: '0 auto', textAlign: 'center' }}>
             
             <span className="badge" style={{ background: 'rgba(197, 155, 39, 0.2)', color: '#FCD34D', borderColor: '#C59B27', marginBottom: '1rem' }}>
-              <RefreshCw size={14} /> Personalised Weekly Adaptation
+              <RefreshCw size={14} /> Personalised Learning
             </span>
 
-            <h3 style={{ fontSize: '2rem', color: '#FFFFFF', marginBottom: '1.25rem', fontFamily: 'var(--font-serif)', lineHeight: '1.2' }}>
-              "This isn't a fixed syllabus."
+            <h3 style={{ fontSize: '2rem', color: '#FFFFFF', marginBottom: '1.25rem', fontWeight: '800', lineHeight: '1.2' }}>
+              Adapted to Your Growth
             </h3>
 
-            <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: '1.7', marginBottom: '2rem' }}>
-              Static recorded courses force everyone through the exact same video lessons regardless of their actual bottlenecks. In this programme, your weekly workbook is created dynamically according to your actual progress, recorded mistakes, and growth from the previous week. The programme adapts to you—not the other way around.
+            <p style={{ fontSize: '1.1rem', color: '#CBD5E1', lineHeight: '1.7', marginBottom: '2rem', fontWeight: '400' }}>
+              Instead of following a rigid static syllabus, your weekly workbook is created based on your actual progress and feedback from live sessions. The programme adapts to your specific needs week after week.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', justifyContent: 'center', marginBottom: '2.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: '#F1F5F9' }}>
-                <CheckCircle2 size={18} className="text-gold" /> Adapted Weekly Workbooks
+                <CheckCircle2 size={18} className="text-gold" /> Personalised Weekly Workbooks
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: '#F1F5F9' }}>
                 <CheckCircle2 size={18} className="text-gold" /> Targeted Speech Drills
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem', color: '#F1F5F9' }}>
-                <CheckCircle2 size={18} className="text-gold" /> Real Workplace Case Audits
+                <CheckCircle2 size={18} className="text-gold" /> Real Workplace Practice
               </div>
             </div>
 
