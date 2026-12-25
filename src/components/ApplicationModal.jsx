@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ArrowRight, ArrowLeft, CheckCircle2, Sparkles, AlertCircle } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 import { submitApplication } from '../services/db';
 
 const STEP_TITLES = [
@@ -15,22 +15,22 @@ const CHALLENGE_OPTIONS = [
   'Speaking confidently',
   'Understanding English but struggling to speak',
   'Translating mentally before speaking',
-  'Vocabulary',
-  'Grammar while speaking',
-  'Interviews',
-  'Presentations',
+  'Vocabulary & word retrieval',
+  'Spoken grammar accuracy',
+  'Structuring interview answers',
+  'Workplace presentations & meetings',
   'Professional conversations',
-  'Spontaneous conversations',
+  'Handling unscripted Q&A',
   'Other'
 ];
 
-const TIMEZONE_OPTIONS = [
-  'Asia/Kolkata',
-  'Asia/Dubai',
-  'Europe/London',
-  'America/New_York',
-  'America/Los_Angeles',
-  'Other'
+const DISPLAY_TIMEZONE_OPTIONS = [
+  { label: 'India Standard Time (IST)', value: 'Asia/Kolkata' },
+  { label: 'Gulf Standard Time (GST)', value: 'Asia/Dubai' },
+  { label: 'Greenwich Mean Time / BST', value: 'Europe/London' },
+  { label: 'Eastern Standard Time (EST)', value: 'America/New_York' },
+  { label: 'Pacific Standard Time (PST)', value: 'America/Los_Angeles' },
+  { label: 'Other', value: 'Other' }
 ];
 
 export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }) {
@@ -64,7 +64,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
     timezone: 'Asia/Kolkata',
 
     // Step 5: Investment
-    budget_expectation: '₹10,000 — comfortable with the standard investment (₹5,000/month × 2 months)',
+    budget_expectation: '₹10,000 — current offer (₹5,000/month × 2 months)',
 
     // Step 6: Final Details
     joining_timeline: 'Immediately',
@@ -114,7 +114,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
     e.preventDefault();
     if (submitting) return;
     if (!formData.consent_agreed) {
-      alert('Please check the consent box to proceed with submitting your application.');
+      alert('Please check the consent box to submit your application.');
       return;
     }
     setSubmitting(true);
@@ -135,21 +135,21 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
       <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: '780px' }}>
         
         {/* Header */}
-        <div style={{ padding: '1.25rem 2rem', borderBottom: '1px solid #E2E8F0', background: '#FBFBF9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ padding: '1.25rem 2rem', borderBottom: '1px solid var(--border-light)', background: 'var(--bg-primary)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <span className="badge badge-navy" style={{ fontSize: '0.75rem' }}>Programme Application</span>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#0F172A', marginTop: '0.15rem' }}>
+            <span className="badge badge-teal" style={{ fontSize: '0.75rem' }}>Programme Application</span>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--text-main)', marginTop: '0.15rem' }}>
               Step {step} of 6 — {STEP_TITLES[step - 1]}
             </h3>
           </div>
 
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', padding: '0.5rem' }}>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: '0.5rem' }}>
             <X size={22} />
           </button>
         </div>
 
         {/* Progress Indicator Bar */}
-        <div style={{ background: '#F1F5F9', borderBottom: '1px solid #E2E8F0', padding: '0.65rem 1.5rem', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', overflowX: 'auto' }}>
+        <div style={{ background: 'var(--bg-sage)', borderBottom: '1px solid var(--border-light)', padding: '0.65rem 1.5rem', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', overflowX: 'auto' }}>
           {STEP_TITLES.map((title, idx) => {
             const stepNum = idx + 1;
             const isActive = step === stepNum;
@@ -165,7 +165,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   gap: '0.4rem', 
                   fontSize: '0.8rem', 
                   fontWeight: isActive ? '700' : '500', 
-                  color: isActive ? '#0F172A' : isCompleted ? '#059669' : '#94A3B8',
+                  color: isActive ? 'var(--accent-teal)' : isCompleted ? 'var(--accent-amber)' : 'var(--text-light)',
                   cursor: isCompleted ? 'pointer' : 'default',
                   whiteSpace: 'nowrap'
                 }}
@@ -174,7 +174,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   width: 22, 
                   height: 22, 
                   borderRadius: '50%', 
-                  background: isActive ? '#0F172A' : isCompleted ? '#059669' : '#CBD5E1', 
+                  background: isActive ? 'var(--accent-teal)' : isCompleted ? 'var(--accent-amber)' : 'var(--border-subtle)', 
                   color: '#FFFFFF', 
                   display: 'flex', 
                   alignItems: 'center', 
@@ -193,7 +193,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
         </div>
 
         {/* Form Content */}
-        <form onSubmit={handleSubmit} style={{ padding: '2rem' }}>
+        <form onSubmit={handleSubmit} style={{ padding: '2rem', background: 'var(--bg-primary)' }}>
           
           {/* STEP 1: ABOUT YOU */}
           {step === 1 && (
@@ -270,7 +270,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   type="button"
                   disabled={!formData.full_name || !formData.email || !formData.phone || !formData.city}
                   onClick={() => setStep(2)}
-                  className="btn btn-primary"
+                  className="btn btn-amber"
                 >
                   Next: Communication <ArrowRight size={18} />
                 </button>
@@ -296,8 +296,8 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                           alignItems: 'center', 
                           gap: '0.6rem', 
                           padding: '0.6rem 0.85rem', 
-                          background: isChecked ? '#F1F5F9' : '#FFFFFF', 
-                          border: `1px solid ${isChecked ? '#1E293B' : '#E2E8F0'}`, 
+                          background: isChecked ? 'var(--bg-sage)' : 'var(--bg-surface)', 
+                          border: `1px solid ${isChecked ? 'var(--accent-teal)' : 'var(--border-light)'}`, 
                           borderRadius: '6px', 
                           fontSize: '0.875rem',
                           cursor: 'pointer',
@@ -338,7 +338,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   type="button" 
                   disabled={!formData.biggest_struggle || formData.challenges.length === 0}
                   onClick={() => setStep(3)} 
-                  className="btn btn-primary"
+                  className="btn btn-amber"
                 >
                   Next: Goals <ArrowRight size={18} />
                 </button>
@@ -356,7 +356,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 <textarea
                   required
                   rows={3}
-                  placeholder="e.g. I am targeting senior lead roles, preparing for upcoming interviews, or expanding client accounts..."
+                  placeholder="e.g. Preparing for upcoming interviews, lead roles, campus placements, or expanding workplace responsibilities..."
                   className="form-control"
                   value={formData.why_improve}
                   onChange={e => setFormData({ ...formData, why_improve: e.target.value })}
@@ -370,7 +370,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 <textarea
                   required
                   rows={3}
-                  placeholder="e.g. Present slide decks fluently without reading notes, answer spontaneous meeting questions cleanly..."
+                  placeholder="e.g. Structure my meeting responses cleanly without freezing or overusing filler words..."
                   className="form-control"
                   value={formData.goal_2_months}
                   onChange={e => setFormData({ ...formData, goal_2_months: e.target.value })}
@@ -382,7 +382,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   <label className="form-label">
                     How important is improving your communication right now? (1 = Low, 10 = Critical Priority) *
                   </label>
-                  <strong style={{ fontSize: '1.1rem', color: '#C59B27' }}>{formData.importance_rating}/10</strong>
+                  <strong style={{ fontSize: '1.1rem', color: 'var(--accent-amber)' }}>{formData.importance_rating}/10</strong>
                 </div>
                 <input
                   type="range"
@@ -390,9 +390,9 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   max="10"
                   value={formData.importance_rating}
                   onChange={e => setFormData({ ...formData, importance_rating: Number(e.target.value) })}
-                  style={{ accentColor: '#1E293B', cursor: 'pointer', width: '100%', margin: '0.75rem 0' }}
+                  style={{ accentColor: 'var(--accent-teal)', cursor: 'pointer', width: '100%', margin: '0.75rem 0' }}
                 />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#94A3B8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text-light)' }}>
                   <span>1 (Exploring)</span>
                   <span>5 (Moderate)</span>
                   <span>10 (Top Career Priority)</span>
@@ -407,7 +407,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   type="button" 
                   disabled={!formData.why_improve || !formData.goal_2_months}
                   onClick={() => setStep(4)} 
-                  className="btn btn-primary"
+                  className="btn btn-amber"
                 >
                   Next: Availability <ArrowRight size={18} />
                 </button>
@@ -418,8 +418,8 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
           {/* STEP 4: AVAILABILITY */}
           {step === 4 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{ background: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '0.9rem', color: '#475569' }}>
-                💡 <strong>Session Schedule Notice:</strong> Sessions are one-on-one and normally conducted on Saturday and Sunday. Monday may be available as an optional additional day depending on requirements.
+              <div style={{ background: 'var(--bg-sage)', padding: '1rem 1.25rem', borderRadius: '8px', border: '1px solid var(--border-light)', fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: '1.5' }}>
+                💡 <strong>Schedule Note:</strong> Sessions are one-on-one and normally conducted on Saturday and Sunday. Monday may be available as an optional additional day depending on requirements.
               </div>
 
               <div>
@@ -433,8 +433,8 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                     const slots = (formData.day_time_slots && formData.day_time_slots[day]) || [];
 
                     return (
-                      <div key={day} style={{ background: isDaySelected ? '#FFFFFF' : '#F8FAFC', border: `1px solid ${isDaySelected ? '#1E293B' : '#E2E8F0'}`, padding: '1rem', borderRadius: '8px' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: '700', color: '#0F172A', cursor: 'pointer' }}>
+                      <div key={day} style={{ background: isDaySelected ? 'var(--bg-surface)' : 'var(--bg-sage)', border: `1px solid ${isDaySelected ? 'var(--accent-teal)' : 'var(--border-light)'}`, padding: '1rem', borderRadius: '8px' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: '700', color: 'var(--text-main)', cursor: 'pointer' }}>
                           <input
                             type="checkbox"
                             checked={isDaySelected}
@@ -452,7 +452,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                                   key={slot}
                                   type="button"
                                   onClick={() => handleSlotToggle(day, slot)}
-                                  className={`btn btn-sm ${isSlotChecked ? 'btn-primary' : 'btn-outline'}`}
+                                  className={`btn btn-sm ${isSlotChecked ? 'btn-teal' : 'btn-outline'}`}
                                   style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
                                 >
                                   {isSlotChecked && '✓ '} {slot}
@@ -474,8 +474,8 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   value={formData.timezone}
                   onChange={e => setFormData({ ...formData, timezone: e.target.value })}
                 >
-                  {TIMEZONE_OPTIONS.map(tz => (
-                    <option key={tz} value={tz}>{tz} {tz === 'Asia/Kolkata' ? '(IST - Standard)' : ''}</option>
+                  {DISPLAY_TIMEZONE_OPTIONS.map(tz => (
+                    <option key={tz.value} value={tz.value}>{tz.label}</option>
                   ))}
                 </select>
               </div>
@@ -488,7 +488,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                   type="button" 
                   disabled={formData.preferred_days.length === 0}
                   onClick={() => setStep(5)} 
-                  className="btn btn-primary"
+                  className="btn btn-amber"
                 >
                   Next: Investment <ArrowRight size={18} />
                 </button>
@@ -499,11 +499,11 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
           {/* STEP 5: INVESTMENT */}
           {step === 5 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '8px', border: '1px solid #CBD5E1' }}>
-                <p style={{ fontSize: '0.95rem', color: '#0F172A', fontWeight: '600', marginBottom: '0.5rem' }}>
-                  The current programme price for the 2-month 1-on-1 programme is <strong>₹10,000</strong> (<strong>₹5,000 per month × 2 months</strong>). Usual price: <s style={{ color: '#94A3B8' }}>₹16,000</s>.
+              <div style={{ background: 'var(--bg-sage)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+                <p style={{ fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: '700', marginBottom: '0.5rem' }}>
+                  Current Programme Offer: <strong>₹10,000 Total</strong> (<strong>₹5,000/month × 2 months</strong>). Usual price: <s style={{ color: 'var(--text-muted)' }}>₹16,000</s> (Save ₹6,000 / 37.5% OFF).
                 </p>
-                <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0 }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
                   We evaluate applications based on commitment and goal alignment. Select the option that best describes your budget.
                 </p>
               </div>
@@ -515,7 +515,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   {[
-                    '₹10,000 — comfortable with the standard investment (₹5,000/month × 2 months)',
+                    '₹10,000 — current offer (₹5,000/month × 2 months)',
                     '₹8,000–₹10,000',
                     '₹6,000–₹8,000',
                     '₹5,000–₹6,000',
@@ -529,8 +529,8 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                         alignItems: 'center', 
                         gap: '0.75rem', 
                         padding: '0.85rem 1rem', 
-                        background: formData.budget_expectation === opt ? '#F1F5F9' : '#FFFFFF', 
-                        border: `1px solid ${formData.budget_expectation === opt ? '#1E293B' : '#E2E8F0'}`, 
+                        background: formData.budget_expectation === opt ? 'var(--bg-sage)' : 'var(--bg-surface)', 
+                        border: `1px solid ${formData.budget_expectation === opt ? 'var(--accent-teal)' : 'var(--border-light)'}`, 
                         borderRadius: '6px', 
                         cursor: 'pointer',
                         fontWeight: formData.budget_expectation === opt ? '600' : '400',
@@ -554,7 +554,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 <button type="button" onClick={() => setStep(4)} className="btn btn-outline">
                   <ArrowLeft size={18} /> Back
                 </button>
-                <button type="button" onClick={() => setStep(6)} className="btn btn-primary">
+                <button type="button" onClick={() => setStep(6)} className="btn btn-amber">
                   Next: Final Details <ArrowRight size={18} />
                 </button>
               </div>
@@ -588,15 +588,15 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 <textarea
                   required
                   rows={3}
-                  placeholder="e.g. I prefer 1-on-1 personalized feedback over group batches, and want to focus on my specific work scenarios..."
+                  placeholder="e.g. I prefer 1-on-1 personalized feedback over generic group classes, and want to focus on my specific speaking friction points..."
                   className="form-control"
                   value={formData.why_right_fit}
                   onChange={e => setFormData({ ...formData, why_right_fit: e.target.value })}
                 />
               </div>
 
-              <div style={{ background: '#F8FAFC', padding: '1rem', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.875rem', color: '#334155', lineHeight: '1.5' }}>
+              <div style={{ background: 'var(--bg-sage)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.875rem', color: 'var(--text-main)', lineHeight: '1.5' }}>
                   <input
                     type="checkbox"
                     required
@@ -618,7 +618,7 @@ export default function ApplicationModal({ isOpen, onClose, onSuccessSubmitted }
                 <button 
                   type="submit" 
                   disabled={submitting || !formData.consent_agreed || !formData.why_right_fit} 
-                  className="btn btn-gold" 
+                  className="btn btn-amber" 
                   style={{ padding: '0.95rem 2.2rem', fontSize: '1.05rem' }}
                 >
                   {submitting ? 'Submitting Application...' : 'Submit Application'} <Sparkles size={18} />

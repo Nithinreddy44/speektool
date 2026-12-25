@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, ArrowRight, Key } from 'lucide-react';
+import { ShieldCheck, Lock, ArrowRight } from 'lucide-react';
 import { loginCoachPasscode } from '../services/db';
 
 export default function AdminLogin({ onLoginSuccess, onBackToHome }) {
@@ -19,22 +19,22 @@ export default function AdminLogin({ onLoginSuccess, onBackToHome }) {
   };
 
   return (
-    <div style={{ padding: '6rem 0', minHeight: '85vh', background: '#FBFBF9', display: 'flex', alignItems: 'center' }}>
+    <div style={{ padding: '5rem 0', minHeight: '85vh', background: 'var(--bg-primary)', display: 'flex', alignItems: 'center' }}>
       <div className="container" style={{ maxWidth: '440px' }}>
         
-        <div className="card" style={{ padding: '2.5rem 2rem', background: '#FFFFFF', boxShadow: 'var(--shadow-lg)', border: '1px solid #E2E8F0' }}>
+        <div className="card" style={{ padding: '2.5rem 2rem', background: 'var(--bg-surface)', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-light)' }}>
           
-          <div style={{ textAlignment: 'center', textAlign: 'center', marginBottom: '2rem' }}>
-            <div style={{ width: 56, height: 56, background: '#1E293B', color: '#FAF9F6', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div style={{ width: 56, height: 56, background: 'var(--accent-teal)', color: '#FFFFFF', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
               <ShieldCheck size={30} />
             </div>
-            <span className="badge badge-navy" style={{ marginBottom: '0.5rem', fontSize: '0.75rem' }}>
+            <span className="badge badge-teal" style={{ marginBottom: '0.5rem', fontSize: '0.75rem' }}>
               Private Coach Portal
             </span>
-            <h2 style={{ fontSize: '1.6rem', color: '#0F172A', fontFamily: 'var(--font-serif)', marginTop: '0.25rem' }}>
+            <h2 style={{ fontSize: '1.6rem', color: 'var(--text-main)', marginTop: '0.25rem' }}>
               Coach Authentication
             </h2>
-            <p style={{ fontSize: '0.875rem', color: '#64748B', marginTop: '0.25rem' }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
               Restricted area. Please enter your coach admin passcode.
             </p>
           </div>
@@ -58,14 +58,14 @@ export default function AdminLogin({ onLoginSuccess, onBackToHome }) {
                   value={passcode}
                   onChange={e => setPasscode(e.target.value)}
                 />
-                <Lock size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                <Lock size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-light)' }} />
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.25rem' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-light)', marginTop: '0.25rem' }}>
                 Demo default passcode: <code>coach123</code>
               </span>
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ padding: '0.9rem', fontSize: '1rem' }}>
+            <button type="submit" className="btn btn-amber" style={{ padding: '0.9rem', fontSize: '1rem' }}>
               Authenticate & Open CRM Dashboard <ArrowRight size={18} />
             </button>
 
@@ -73,7 +73,7 @@ export default function AdminLogin({ onLoginSuccess, onBackToHome }) {
               type="button" 
               onClick={onBackToHome} 
               className="btn btn-outline btn-sm"
-              style={{ border: 'none', color: '#64748B', marginTop: '0.5rem' }}
+              style={{ border: 'none', color: 'var(--text-muted)', marginTop: '0.5rem' }}
             >
               Return to Public Website
             </button>

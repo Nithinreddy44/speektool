@@ -5,9 +5,12 @@ import ProblemSection from './components/ProblemSection';
 import ProgrammeSection from './components/ProgrammeSection';
 import AssessmentSection from './components/AssessmentSection';
 import DeliverablesSection from './components/DeliverablesSection';
-import TargetAudienceSection from './components/TargetAudienceSection';
+import RealisticExpectationsSection from './components/RealisticExpectationsSection';
+import GuaranteesSection from './components/GuaranteesSection';
+import CredibilitySection from './components/CredibilitySection';
 import PricingSection from './components/PricingSection';
 import HowItWorksSection from './components/HowItWorksSection';
+import TargetAudienceSection from './components/TargetAudienceSection';
 import FaqSection from './components/FaqSection';
 import FinalCtaSection from './components/FinalCtaSection';
 import Footer from './components/Footer';
@@ -17,6 +20,8 @@ import AssessmentReportView from './components/AssessmentReportView';
 import AdminDashboard from './components/AdminDashboard';
 import AdminLogin from './components/AdminLogin';
 import { isCoachAuthenticated, logoutCoach } from './services/db';
+
+import SpeechDiagnosticWidget from './components/SpeechDiagnosticWidget';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('landing'); // 'landing', 'success', 'report', 'admin'
@@ -76,33 +81,21 @@ export default function App() {
           {/* Section 1: Hero */}
           <Hero onOpenApplication={handleOpenApplication} />
           
-          {/* Section 2: The Problem */}
-          <ProblemSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 3 & 5: The Programme & Personalisation ("This isn't a fixed syllabus.") */}
-          <ProgrammeSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 4: The Assessment (8-Parameter Placeholder Structure) */}
-          <AssessmentSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 6: What The Client Receives */}
+          {/* Section 2: What All You Get */}
           <DeliverablesSection onOpenApplication={handleOpenApplication} />
           
-          {/* Section 7: Who It Is For */}
+          {/* Section 3: Interactive Speech Diagnostic Calculator */}
+          <SpeechDiagnosticWidget onOpenApplication={handleOpenApplication} />
+
+          {/* Section 4: Who Is This For */}
           <TargetAudienceSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 8: Investment (₹10,000 Current Investment) */}
+
+          {/* Section 5: Why This Course & Coach Bio */}
+          <CredibilitySection onOpenApplication={handleOpenApplication} />
+
+          {/* Section 6: Transparent Pricing & Offer */}
           <PricingSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 9: How It Works (5-Step Process) */}
-          <HowItWorksSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 10: FAQ */}
-          <FaqSection onOpenApplication={handleOpenApplication} />
-          
-          {/* Section 11: Final CTA ("Ready to work on your communication?") */}
-          <FinalCtaSection onOpenApplication={handleOpenApplication} />
-          
+
           <Footer onNavigate={setCurrentView} />
         </main>
       )}

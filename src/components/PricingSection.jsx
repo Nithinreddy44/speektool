@@ -1,111 +1,173 @@
-import React from 'react';
-import { Check, ArrowRight, Star } from 'lucide-react';
-import { PROGRAMME_DETAILS } from '../constants/programmeData';
+import React, { useState } from 'react';
+import { Check, ArrowRight, Tag, ShieldCheck, Zap } from 'lucide-react';
 
 export default function PricingSection({ onOpenApplication }) {
+  const [billingPlan, setBillingPlan] = useState('one-time'); // 'one-time' | 'installment'
+
   return (
-    <section id="investment" style={{ padding: '6rem 0', background: '#FBFBF9', borderBottom: '1px solid #E2E8F0' }}>
+    <section id="investment" style={{ padding: '5.5rem 0', background: 'rgba(18, 24, 38, 0.7)', borderBottom: '1px solid var(--border-light)' }}>
       <div className="container">
         
-        <div className="section-header">
-          <span className="badge badge-navy">Programme Price</span>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.4rem)', fontWeight: '800', marginTop: '0.75rem', marginBottom: '1rem', color: '#0F172A' }}>
-            Clear & Transparent Pricing
+        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <span className="badge badge-teal" style={{ marginBottom: '0.85rem' }}>
+            Transparent Investment
+          </span>
+          <h2 style={{ fontSize: 'clamp(2rem, 4.5vw, 2.8rem)', fontWeight: '900', color: 'var(--text-main)', marginBottom: '0.75rem' }}>
+            Simple & Accessible Pricing
           </h2>
-          <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: '1.6', maxWidth: '760px', margin: '0 auto' }}>
-            Complete 2-month 1-on-1 communication coaching programme.
+          <p style={{ fontSize: '1.05rem', color: 'var(--text-muted)', maxWidth: '640px', margin: '0 auto' }}>
+            Choose your preferred billing schedule for the full 2-Month 1-on-1 Coaching System.
           </p>
+
+          {/* Interactive Billing Schedule Switcher */}
+          <div style={{ 
+            display: 'inline-flex', 
+            background: 'rgba(10, 13, 20, 0.9)', 
+            padding: '0.35rem', 
+            borderRadius: '16px', 
+            border: '1px solid var(--border-light)',
+            margin: '2rem 0 1rem 0'
+          }}>
+            <button 
+              onClick={() => setBillingPlan('one-time')}
+              style={{ 
+                padding: '0.6rem 1.4rem', 
+                borderRadius: '12px', 
+                border: 'none', 
+                background: billingPlan === 'one-time' ? 'var(--accent-amber)' : 'transparent', 
+                color: billingPlan === 'one-time' ? '#000' : 'var(--text-muted)', 
+                fontWeight: '800', 
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              Full Upfront Offer (Save ₹6,000)
+            </button>
+            
+            <button 
+              onClick={() => setBillingPlan('installment')}
+              style={{ 
+                padding: '0.6rem 1.4rem', 
+                borderRadius: '12px', 
+                border: 'none', 
+                background: billingPlan === 'installment' ? 'var(--accent-teal)' : 'transparent', 
+                color: billingPlan === 'installment' ? '#000' : 'var(--text-muted)', 
+                fontWeight: '800', 
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              2 Monthly Installments
+            </button>
+          </div>
         </div>
 
-        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '840px', margin: '0 auto' }}>
           
-          <div className="card" style={{ padding: '3rem 2.5rem', border: '2px solid #1E293B', borderRadius: '16px', boxShadow: 'var(--shadow-lg)', position: 'relative', background: '#FFFFFF' }}>
+          <div className="glass-card" style={{ 
+            padding: '3.5rem 2.5rem', 
+            borderRadius: '24px', 
+            position: 'relative', 
+            borderColor: 'var(--border-amber)',
+            boxShadow: 'var(--shadow-amber)' 
+          }}>
             
-            {/* Top Badge Pill */}
+            {/* Top Urgency Slot Counter Badge */}
             <div style={{ position: 'absolute', top: '-16px', left: '50%', transform: 'translateX(-50%)', width: 'max-content' }}>
-              <span className="badge badge-navy" style={{ background: '#1E293B', color: '#FAF9F6', padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}>
-                <Star size={14} className="text-gold" fill="#C59B27" /> 2-Month 1-on-1 Programme
+              <span className="badge badge-amber" style={{ 
+                padding: '0.5rem 1.4rem', 
+                fontSize: '0.85rem', 
+                fontWeight: '800',
+                background: 'var(--accent-amber)',
+                color: '#000',
+                boxShadow: 'var(--shadow-amber)'
+              }}>
+                <Zap size={14} /> ONLY 4 1-ON-1 SLOTS REMAINING THIS MONTH
               </span>
             </div>
 
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem', marginTop: '0.5rem' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>
-                Usual Price: <s style={{ color: '#94A3B8', textDecoration: 'line-through' }}>₹16,000</s> (Usually ₹8,000/month)
-              </span>
+            {/* Dynamic Price Display */}
+            <div style={{ textAlign: 'center', marginBottom: '2.5rem', marginTop: '0.75rem' }}>
               
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap', margin: '0.5rem 0' }}>
-                <span style={{ fontSize: '3.2rem', fontWeight: '800', color: '#0F172A', lineHeight: '1' }}>
-                  ₹10,000
-                </span>
-                <span style={{ fontSize: '1.1rem', color: '#059669', fontWeight: '700' }}>
-                  (₹5,000 per month × 2 months)
-                </span>
-              </div>
-
-              <div style={{ fontSize: '1rem', color: '#1E293B', fontWeight: '600', marginTop: '0.5rem' }}>
-                Pay ₹5,000 each month.
+              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontWeight: '600', marginBottom: '0.4rem' }}>
+                Standard Value: <s style={{ textDecoration: 'line-through' }}>₹16,000</s>
               </div>
               
-              <p style={{ fontSize: '0.925rem', color: '#64748B', marginTop: '0.35rem' }}>
-                Complete 2-month 1-on-1 communication coaching programme. Total current investment: ₹10,000.
-              </p>
-            </div>
-
-            {/* Included Features List */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
-              
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <div style={{ background: '#05966915', color: '#059669', padding: '0.25rem', borderRadius: '50%', marginTop: '0.1rem', flexShrink: 0 }}>
-                  <Check size={16} />
-                </div>
+              {billingPlan === 'one-time' ? (
                 <div>
-                  <strong style={{ fontSize: '0.95rem', color: '#0F172A', display: 'block', fontWeight: '700' }}>16+ LIVE 1-ON-1 SESSIONS</strong>
-                  <span style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: '1.4', display: 'block' }}>2 live sessions every week — Saturday and Sunday. Monday sessions may be added optionally based on availability and requirement.</span>
+                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.5rem', margin: '0.5rem 0' }}>
+                    <span style={{ fontSize: 'clamp(3.5rem, 6vw, 4.5rem)', fontWeight: '900', color: 'var(--text-main)', lineHeight: '1' }}>
+                      ₹10,000
+                    </span>
+                    <span style={{ fontSize: '1.1rem', color: 'var(--accent-amber)', fontWeight: '800' }}>
+                      TOTAL FOR 2 MONTHS
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '0.75rem' }}>
+                    <span style={{ background: 'var(--accent-amber-light)', color: 'var(--accent-amber)', padding: '0.35rem 1rem', borderRadius: '20px', fontSize: '0.85rem', fontWeight: '800', border: '1px solid var(--border-amber)' }}>
+                      SAVE ₹6,000 IMMEDIATELY
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <div style={{ background: '#05966915', color: '#059669', padding: '0.25rem', borderRadius: '50%', marginTop: '0.1rem', flexShrink: 0 }}>
-                  <Check size={16} />
-                </div>
+              ) : (
                 <div>
-                  <strong style={{ fontSize: '0.95rem', color: '#0F172A', display: 'block', fontWeight: '700' }}>Initial 8-Parameter Assessment</strong>
-                  <span style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: '1.4', display: 'block' }}>Baseline evaluation across all 8 parameters before coaching starts.</span>
+                  <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.5rem', margin: '0.5rem 0' }}>
+                    <span style={{ fontSize: 'clamp(3.5rem, 6vw, 4.5rem)', fontWeight: '900', color: 'var(--text-main)', lineHeight: '1' }}>
+                      ₹5,000
+                    </span>
+                    <span style={{ fontSize: '1.1rem', color: 'var(--accent-teal)', fontWeight: '800' }}>
+                      / MONTH (2 MONTHS)
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '0.75rem' }}>
+                    <span style={{ background: 'rgba(20, 184, 166, 0.15)', color: 'var(--accent-teal)', padding: '0.35rem 1rem', borderRadius: '20px', fontSize: '0.85rem', fontWeight: '800', border: '1px solid var(--border-teal)' }}>
+                      NO INTEREST INSTALLMENT PLAN
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <div style={{ background: '#05966915', color: '#059669', padding: '0.25rem', borderRadius: '50%', marginTop: '0.1rem', flexShrink: 0 }}>
-                  <Check size={16} />
-                </div>
-                <div>
-                  <strong style={{ fontSize: '0.95rem', color: '#0F172A', display: 'block', fontWeight: '700' }}>Personalised Assessment Report</strong>
-                  <span style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: '1.4', display: 'block' }}>Written report showing your baseline score, strengths and growth areas.</span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <div style={{ background: '#05966915', color: '#059669', padding: '0.25rem', borderRadius: '50%', marginTop: '0.1rem', flexShrink: 0 }}>
-                  <Check size={16} />
-                </div>
-                <div>
-                  <strong style={{ fontSize: '0.95rem', color: '#0F172A', display: 'block', fontWeight: '700' }}>Weekly Personalised Workbooks</strong>
-                  <span style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: '1.4', display: 'block' }}>Custom weekly practice workbooks adapted to your actual progress.</span>
-                </div>
-              </div>
+              )}
 
             </div>
 
-            {/* Note on Application Process */}
-            <div style={{ background: '#F8FAFC', padding: '1.25rem 1.5rem', borderRadius: '8px', border: '1px solid #CBD5E1', marginBottom: '2rem', textAlign: 'center' }}>
-              <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0, lineHeight: '1.6' }}>
-                💡 <strong>Application & Review Policy:</strong> Payment is not accepted directly on the website. Final programme eligibility and schedule availability are discussed during your 1-on-1 consultation call.
-              </p>
+            {/* Everything Included List */}
+            <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '2rem', marginBottom: '2.5rem' }}>
+              <h4 style={{ fontSize: '0.95rem', fontWeight: '800', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1.5rem', textAlign: 'center' }}>
+                Everything Included in Your 2-Month Coaching Experience:
+              </h4>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                {[
+                  { title: "16+ LIVE 1-on-1 Coaching Sessions", desc: "100% individual focus with live speech correction every week." },
+                  { title: "Initial 8-Parameter Assessment", desc: "Full baseline evaluation across all 8 official parameters." },
+                  { title: "Personalised Diagnostic Report", desc: "Written diagnostic detailing key friction points and growth plan." },
+                  { title: "Weekly Custom Workbooks", desc: "Targeted practice materials built from your session progress." },
+                  { title: "Targeted Filler & Stutter Logs", desc: "Tracking recurring errors and vocabulary retrieval speed." },
+                  { title: "Periodic Report Cards", desc: "Evaluations every 2–3 weeks showing measurable growth." },
+                  { title: "Final Reassessment", desc: "Direct progress comparison against baseline diagnostic." },
+                  { title: "Official Certification", desc: "Completion certificate awarded after finishing the programme." }
+                ].map((item, idx) => (
+                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+                    <div style={{ background: 'rgba(20, 184, 166, 0.15)', color: 'var(--accent-teal)', padding: '0.2rem', borderRadius: '50%', marginTop: '0.15rem', flexShrink: 0 }}>
+                      <Check size={16} />
+                    </div>
+                    <div>
+                      <strong style={{ fontSize: '0.925rem', color: 'var(--text-main)', display: 'block', fontWeight: '700' }}>{item.title}</strong>
+                      <span style={{ fontSize: '0.825rem', color: 'var(--text-muted)', lineHeight: '1.4', display: 'block' }}>{item.desc}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* CTA Button */}
-            <button onClick={onOpenApplication} className="btn btn-primary" style={{ width: '100%', padding: '1.1rem', fontSize: '1.1rem' }}>
-              Apply for the Programme <ArrowRight size={20} />
+            {/* Application CTA Button */}
+            <button 
+              onClick={onOpenApplication} 
+              className="btn btn-amber" 
+              style={{ width: '100%', padding: '1.25rem', fontSize: '1.15rem', fontWeight: '900', borderRadius: '14px', boxShadow: 'var(--shadow-amber)' }}
+            >
+              Apply for 1-on-1 Qualification <ArrowRight size={20} />
             </button>
 
           </div>
@@ -116,3 +178,4 @@ export default function PricingSection({ onOpenApplication }) {
     </section>
   );
 }
+
